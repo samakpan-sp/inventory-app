@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+</head>
+<body>
+
+  <h1><%= title %></h1>
+
+  <form action="<%= action %>" method="POST">
+
+    <label for="name">Name</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      value="<%= item.name || '' %>"
+      required
+    >
+
+    <label for="description">Description</label>
+    <textarea
+      id="description"
+      name="description"
+    ><%= item.description || '' %></textarea>
+
+    <label for="price">Price</label>
+    <input
+      type="number"
+      id="price"
+      name="price"
+      step="0.01"
+      value="<%= item.price || '' %>"
+    >
+
+    <label for="quantity">Quantity</label>
+    <input
+      type="number"
+      id="quantity"
+      name="quantity"
+      value="<%= item.quantity || '' %>"
+    >
+
+    <label for="image_url">Image URL</label>
+    <input
+      type="text"
+      id="image_url"
+      name="image_url"
+      value="<%= item.image_url || '' %>"
+    >
+
+    <label for="category_id">Category</label>
+    <select id="category_id" name="category_id" required>
+      <option value="">-- Select a category --</option>
+      <% categories.forEach(category => { %>
+        <option
+          value="<%= category.id %>"
+          <%= item.category_id === category.id ? "selected" : "" %>
+        >
+          <%= category.name %>
+        </option>
+      <% }) %>
+    </select>
+
+    <button type="submit">Save</button>
+
+  </form>
+
+  <a href="/">Cancel</a>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title><%= title %></title>
+</head>
+
+<body>
+
+  <h1>Inventory App</h1>
+
+  <% if (isAdmin) { %>
+    <form action="/admin/logout" method="POST" style="display:inline;">
+      <button type="submit">Log Out</button>
+    </form>
+  <% } else { %>
+    <a href="/admin/login">Admin Login</a>
+  <% } %>
+
+  <% if (isAdmin) { %>
+    <a href="/categories/new">+ New Category</a>
+  <% } %>
+
+  <h2>Categories</h2>
+
+  <% categories.forEach(category => { %>
+
+    <div>
+      <h3>
+        <a href="/categories/<%= category.id %>">
+          <%= category.name %>
+        </a>
+      </h3>
+
+      <p><%= category.description %></p>
+    </div>
+
+  <% }) %>
+
+</body>
+</html>

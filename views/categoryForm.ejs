@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+</head>
+<body>
+
+  <h1><%= title %></h1>
+
+  <form action="<%= action %>" method="POST">
+
+    <label for="name">Name</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      value="<%= category.name || '' %>"
+      required
+    >
+
+    <label for="description">Description</label>
+    <textarea
+      id="description"
+      name="description"
+    ><%= category.description || '' %></textarea>
+
+    <button type="submit">Save</button>
+
+  </form>
+
+  <a href="/">Cancel</a>
+
+</body>
+</html>
